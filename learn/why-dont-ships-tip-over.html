@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Don&#x27;t Ships Tip Over? Ship Stability, GM and Buoyancy Explained Simply — VOYAGER ATLAS</title>
+<meta name="description" content="Why don&#x27;t ships tip over? Learn ship stability simply: buoyancy, G and B, GM, ballast, free surface effect and the Plimsoll line — with a 5-minute video.">
+<style>
+  :root{--navy:#0b1f3a;--navy2:#12294d;--navy3:#1a3560;--ivory:#f7f2e7;--paper:#fbf8f1;--gold:#c9a45c;--gold-soft:#e3cf9f;--ink:#1c2733;--muted:#6b7684;--line:rgba(201,164,92,.45)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Helvetica Neue",Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  ::selection{background:var(--gold);color:var(--navy)}
+
+  /* ---------- header ---------- */
+  header{background:rgba(11,31,58,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ivory);position:sticky;top:0;z-index:50}
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:10px}
+  .brand{letter-spacing:.34em;font-size:15px;color:var(--ivory);text-decoration:none}
+  .brand b{font-weight:600}.brand span{color:var(--gold)}
+  nav a{color:var(--ivory);text-decoration:none;font-size:12.5px;letter-spacing:.18em;margin-left:26px;text-transform:uppercase;opacity:.85;transition:color .25s,opacity .25s}
+  nav a:hover,nav a.active{color:var(--gold-soft);opacity:1}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}.rule.center{width:120px;margin:34px auto}
+
+  /* ---------- hero: cinematic sea ---------- */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#081630 0%,var(--navy) 45%,var(--navy2) 75%,#0d2b52 100%);color:var(--ivory);padding:clamp(90px,14vh,150px) 0 clamp(120px,16vh,180px);text-align:center}
+  .hero .wrap{position:relative;z-index:3}
+  .sea-layer{position:absolute;left:-10%;right:-10%;bottom:-4px;pointer-events:none;will-change:transform}
+  .sea-layer svg{display:block;width:200%;height:auto}
+  .sea-back{z-index:1;opacity:.5;animation:drift 46s linear infinite}
+  .sea-mid{z-index:2;opacity:.75;animation:drift 30s linear infinite reverse}
+  .sea-front{z-index:2;animation:drift 20s linear infinite}
+  @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-25%)}}
+  .ship-sil{position:absolute;right:6%;bottom:9%;width:min(300px,42vw);z-index:2;opacity:.9;animation:bob 7s ease-in-out infinite;pointer-events:none}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-7px) rotate(.6deg)}}
+  .hero-glow{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 70% 45% at 50% 38%,rgba(201,164,92,.14),transparent 65%);pointer-events:none}
+  .kicker{letter-spacing:.42em;font-size:11px;color:var(--gold-soft);text-transform:uppercase}
+  .hero h1{font-size:clamp(38px,6.2vw,68px);line-height:1.12;margin:24px auto 20px;max-width:820px;letter-spacing:.01em}
+  .hero h1 em{font-style:italic;color:var(--gold-soft)}
+  .hero p{max-width:620px;margin:0 auto;color:#d8dee9;font-size:clamp(15px,2vw,18px)}
+  .hero-rule{width:120px;height:1px;background:var(--gold);margin:30px auto 0;opacity:.8}
+  .cta{margin-top:36px}
+  .btn{display:inline-block;padding:14px 32px;border:1px solid var(--gold);color:var(--gold-soft);text-decoration:none;letter-spacing:.16em;font-size:12px;text-transform:uppercase;margin:0 6px 10px;transition:background .3s,color .3s,transform .3s}
+  .btn:hover{background:rgba(201,164,92,.14);transform:translateY(-2px)}
+  .btn.solid{background:var(--gold);color:var(--navy)}
+  .btn.solid:hover{background:var(--gold-soft)}
+  .compass{margin:44px auto 0;width:54px;height:54px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:Georgia,serif;font-size:20px;animation:spinSlow 24s linear infinite}
+  @keyframes spinSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  .scroll-hint{margin-top:26px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:rgba(227,207,159,.65)}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(64px,10vh,104px) 0;position:relative}
+  .sec-head{text-align:center;margin-bottom:52px}
+  .sec-head .kicker{color:var(--gold)}
+  .sec-head h2{font-size:clamp(30px,4.4vw,44px);margin-top:14px;line-height:1.18;color:var(--navy)}
+  .sec-head::after{content:"";display:block;width:64px;height:1px;background:var(--gold);margin:24px auto 0}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .pillar,.card{background:#fff;border:1px solid #e7dfcd;padding:38px 28px;position:relative;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+  .pillar::before,.card::before{content:"";position:absolute;top:0;left:0;height:2px;width:0;background:var(--gold);transition:width .45s ease}
+  .pillar:hover,.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,31,58,.12)}
+  .pillar:hover::before,.card:hover::before{width:100%}
+  .pillar{text-align:center}
+  .pillar .num{font-family:Georgia,serif;color:var(--gold);font-size:34px;letter-spacing:.1em;line-height:1}
+  .pillar h3{font-size:22px;letter-spacing:.14em;margin:14px 0 10px;text-transform:uppercase;color:var(--navy)}
+  .pillar p,.card p{font-size:14px;color:var(--muted)}
+  .pillar a,.card a.more{display:inline-block;margin-top:18px;font-size:11px;letter-spacing:.2em;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px;text-transform:uppercase;transition:color .25s}
+  .pillar a:hover,.card a.more:hover{color:var(--gold)}
+  .card .tag{font-size:10.5px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+  .card h3{font-size:21px;line-height:1.35;margin:12px 0 10px}
+  .card h3 a{color:var(--ink);text-decoration:none;transition:color .25s}
+  .card h3 a:hover{color:var(--navy2)}
+  .card .aud{margin-top:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+
+  /* ---------- featured lesson: dark cinematic band ---------- */
+  .featured{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);color:var(--ivory);overflow:hidden}
+  .featured::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 22% 50%,rgba(201,164,92,.12),transparent 65%);pointer-events:none}
+  .feat{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center;position:relative}
+  .feat h2{font-size:clamp(28px,3.6vw,38px);line-height:1.22;margin:14px 0 16px;color:var(--ivory)}
+  .feat p{color:#c9d3e4;font-size:15.5px}
+  .meta{margin-top:20px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+  .video{position:relative;aspect-ratio:16/9;background:var(--navy);margin:26px 0;border:1px solid rgba(201,164,92,.5);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video.short{aspect-ratio:9/16;max-width:360px;margin:26px auto}
+
+  /* ---------- newsletter ---------- */
+  .news{background:var(--ivory);border-top:1px solid #e7dfcd;border-bottom:1px solid #e7dfcd;text-align:center}
+  .news h2{font-size:clamp(26px,3.4vw,34px);margin:14px 0;color:var(--navy)}
+  .news p{color:var(--muted);max-width:540px;margin:0 auto 28px;font-size:15px}
+  .news .field{display:inline-flex;border:1px solid var(--navy);flex-wrap:wrap;justify-content:center;background:#fff}
+  .news input{border:0;padding:14px 18px;width:300px;max-width:78vw;font-size:14px;background:#fff;outline:none}
+  .news button{background:var(--navy);color:var(--ivory);border:0;padding:14px 28px;letter-spacing:.16em;font-size:11.5px;text-transform:uppercase;cursor:pointer;transition:background .3s}
+  .news button:hover{background:var(--navy3)}
+
+  /* ---------- footer ---------- */
+  footer{background:linear-gradient(180deg,var(--navy2),#081630);color:#aeb9cc;padding:64px 0 44px;text-align:center}
+  footer .brand{color:var(--ivory)}
+  footer p{font-size:13px;margin-top:14px}
+  footer .links{margin-top:22px}
+  footer .links a{color:var(--gold-soft);text-decoration:none;font-size:11.5px;letter-spacing:.2em;margin:0 14px;text-transform:uppercase;transition:color .25s}
+  footer .links a:hover{color:#fff}
+
+  /* ---------- article / section heads ---------- */
+  .article-head{position:relative;overflow:hidden;background:linear-gradient(180deg,#081630,var(--navy) 55%,var(--navy2));color:var(--ivory);padding:clamp(64px,10vh,96px) 0 clamp(84px,12vh,120px);text-align:center}
+  .article-head .wrap{position:relative;z-index:2}
+  .article-head h1{font-size:clamp(30px,4.6vw,48px);line-height:1.18;max-width:860px;margin:18px auto 16px}
+  .article-head p{max-width:640px;margin:0 auto;color:#d8dee9}
+  .article-head .aud{margin-top:22px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+  .article{max-width:760px;margin:0 auto;padding:58px 28px 76px;font-size:17px}
+  .article p{margin:0 0 20px}
+  .article h2{font-size:27px;margin:40px 0 14px;color:var(--navy)}
+  .article h3{font-size:21px;margin:30px 0 10px;color:var(--navy)}
+  .article ul,.article ol{margin:0 0 22px 22px}
+  .article li{margin-bottom:8px}
+  .article a{color:var(--navy2);text-decoration-color:var(--gold)}
+  .takeaways{background:var(--ivory);border:1px solid #e7dfcd;border-left:3px solid var(--gold);padding:24px 28px;margin:32px 0}
+  .takeaways ul{margin-bottom:0}
+  .to-add{border:1px dashed var(--gold);background:#fff;padding:18px 22px;margin:26px 0}
+  .to-add span{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .to-add p{margin:8px 0 0;font-size:14.5px;color:var(--muted)}
+  .confirm{border-bottom:1px dashed var(--gold);color:var(--gold);font-size:.85em;letter-spacing:.06em;text-transform:uppercase}
+  .tablewrap{overflow-x:auto;margin:24px 0}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff}
+  th,td{border:1px solid #e7dfcd;padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:var(--navy);color:var(--ivory);font-family:Georgia,serif;font-weight:400}
+  .crumbs{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+  .crumbs a{color:var(--gold-soft);text-decoration:none}
+
+  /* ---------- scroll reveal (JS adds .rv, observer adds .in) ---------- */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:860px){
+    .grid4,.grid3,.grid2,.feat{grid-template-columns:1fr}
+    .topbar{justify-content:center;text-align:center}
+    nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px}
+    nav a{margin:0 7px;font-size:11px;letter-spacing:.12em}
+    .ship-sil{display:none}
+    .hero{padding-top:70px}
+    section{padding:56px 0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .sea-back,.sea-mid,.sea-front,.ship-sil,.compass{animation:none}
+    .rv{opacity:1;transform:none;transition:none}
+    .pillar,.card,.btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap topbar">
+<a class="brand" href="../index.html"><b>VOYAGER</b> <span>ATLAS</span></a>
+<nav><a href="../explore/index.html">Explore</a><a href="../learn/index.html" class="active">Learn</a><a href="../experience/index.html">Experience</a><a href="../grow/index.html">Grow</a><a href="../videos.html">Videos</a><a href="../about.html">About</a></nav>
+</div><div class="rule"></div></header>
+<div class="article-head"><div class="wrap">
+<div class="crumbs"><a href="../index.html">Home</a> · <a href="../learn/index.html">Learn</a></div>
+<h1>Why Don&#x27;t Ships Tip Over? Ship Stability Explained Simply</h1>
+<p>Why don&#x27;t ships tip over? Learn ship stability simply: buoyancy, G and B, GM, ballast, free surface effect and the Plimsoll line — with a 5-minute video.</p>
+<div class="aud">For Cadets &amp; DNS / B.Sc Nautical / curious viewers</div>
+</div></div><main class="article"><p>A cruise ship can stand taller than a building, carry thousands of people, and roll in heavy seas without capsizing. It looks top-heavy. It is not — and the reason is ship stability: the physics that twists a heeled ship back upright. You need only two arrows and one number, GM.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/pe5bhB2H8dw" title="VOYAGER ATLAS video" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p><strong>Watch the 5-minute drawing lesson (5:04):</strong> 0:00 Why don&#x27;t ships tip over? · 0:23 How ships float · 0:51 Meet G and B · 1:18 The righting moment · 1:54 GM — the stability number · 2:25 Width, low weight and ballast · 3:01 The free surface trap · 3:21 The Plimsoll load line · 3:46 Fin stabilisers · 4:11 When stability is lost · 4:37 Physics. Design. Seamanship.</p>
+<h2>How do ships float if they are made of steel?</h2>
+<p>A ship is mostly empty space wrapped in a steel hull. As it settles into the sea, it pushes water aside — it displaces water. The sea pushes back up with a force equal to the weight of water displaced. That upward force is <strong>buoyancy</strong>. When buoyancy balances the ship&#x27;s weight, the ship floats. Load cargo and the ship sinks deeper, displacing more water, until balance returns.</p>
+<h2>What are G and B in ship stability?</h2>
+<p><strong>G, the centre of gravity,</strong> is the single point where the ship&#x27;s whole weight can be thought to act, pulling straight down. <strong>B, the centre of buoyancy,</strong> is the centre of the underwater hull, where the water&#x27;s upward push acts. Upright, G and B share one vertical centreline: the arrows cancel and nothing twists.</p>
+<h2>What is the righting moment?</h2>
+<p>A wave heels the ship sideways. Underwater, more hull dips in on the low side and less on the high side, so <strong>B slides toward the low side</strong>. G stays put — the cargo has not moved. Now the down arrow and up arrow no longer line up. Together they form a twisting pair that rotates the ship back upright. That twist is the <strong>righting moment</strong>: tipping makes the water push back harder on the lower side.</p>
+<h2>What is GM, the stability number?</h2>
+<p>Draw a line up from the shifted B; where it crosses the centreline is the <strong>metacentre, M</strong>. The distance from G to M is the <strong>metacentric height, GM</strong>. If M is above G, GM is positive and the ship returns upright. A large GM snaps back fast — stiff, short, uncomfortable rolls. A small GM rolls slowly and lazily, with less safety margin. Safe ships live in the middle.</p>
+<h2>How do width, low weight and ballast keep a ship stable?</h2>
+<p><strong>Width:</strong> a broad hull shifts B further when heeled, raising M and strengthening the righting moment. <strong>Low weight:</strong> engines, fuel and machinery sit at the bottom, keeping G low. A cruise ship&#x27;s tall decks are mostly air, cabins and light material; the heavy weights hide below the waterline. <strong>Ballast:</strong> low tanks filled with seawater lower G and let crew tune stability for every voyage.</p>
+<aside class="to-add"><span>For Ashiq to add</span><p>ASHIQ TO ADD: a ballast operation you have seen or helped with — on Nefertiti or the DP2 PSV — what was checked before and after, in 3–4 lines.</p></aside>
+<h2>What is the free surface effect?</h2>
+<p>Ballast hides a trap. In a half-full (slack) tank, liquid sloshes to the low side as the ship heels, dragging weight with it and weakening stability — as if G had risen. This <strong>free surface effect</strong> applies to any loose liquid, including floodwater. The defence: keep tanks pressed full or empty where possible, and let the stability computer correct GM for every slack tank.</p>
+<h2>What does the Plimsoll line mean?</h2>
+<p>The <strong>load line (Plimsoll mark)</strong> painted on the hull shows the deepest draft allowed in different seasons. It guards reserve buoyancy — the watertight volume above the waterline. Remember: the load line limits <em>how deep</em> the ship sits; the <em>position of the weight</em> decides whether she stays upright.</p>
+<h2>Do fin stabilisers stop capsizing?</h2>
+<p><strong>Fin stabilisers</strong> are underwater wings that tilt as the ship moves ahead, lifting one side and pressing the other down to fight each roll. They greatly improve comfort — but only while moving, and they only reduce rolling. They do not create basic stability. That job belongs to GM, hull shape and good loading.</p>
+<h2>When is stability lost?</h2>
+<p>When flooding adds loose water inside the hull, cargo shifts to one side, overloading raises G, or ice builds high on deck in freezing seas. Modern ships fight back with watertight bulkheads confining flooding, stability computers checking every loading condition, secured cargo, and crews trained to counter-ballast.</p>
+<blockquote class="takeaways"><p><strong>Key takeaways</strong></p>
+<ul><li>Buoyancy equals the weight of water displaced.</li><li>Heeled, B shifts to the low side; G and B form the righting moment.</li><li>GM measures initial stability: positive returns upright; too large is stiff, too small is tender.</li><li>Width, low weight and ballast keep GM safe; slack tanks weaken it through free surface.</li><li>Plimsoll limits draft; fins give comfort, not basic stability.</li></ul></blockquote>
+<h2>Watch the lesson</h2>
+<p>See G, B, M and GM drawn step by step: <strong>[Why Don&#x27;t Ships Tip Over? — <a href="https://youtu.be/pe5bhB2H8dw]">https://youtu.be/pe5bhB2H8dw]</a></strong>. Share it with a cadet revising stability, and tell us which idea clicked first.</p>
+<h2>Read next</h2>
+<ul><li>MARPOL Annexes I–VI Explained Simply — `/learn/marpol-annexes-explained`</li><li>How Sailors Sleep When the Ship Keeps Rolling — `/experience/how-sailors-sleep-at-sea`</li><li>From GP Rating to Captain: The Honest Roadmap — `/grow/gp-rating-to-captain-roadmap`</li></ul>
+<h2>Sources</h2>
+<ul><li><a href="https://chartandkeel.com/topics/ship-stability-gm-and-gz-curves/">https://chartandkeel.com/topics/ship-stability-gm-and-gz-curves/</a></li><li><a href="https://nauticalsolver.com/articles/article-ship-stability.php">https://nauticalsolver.com/articles/article-ship-stability.php</a></li><li><a href="https://en.wikipedia.org/wiki/metacentre">https://en.wikipedia.org/wiki/metacentre</a></li><li><a href="https://kininarunote34.com/en/articles/ship-float-stability">https://kininarunote34.com/en/articles/ship-float-stability</a></li><li><a href="https://www.cruisemummy.co.uk/how-cruise-ships-float/">https://www.cruisemummy.co.uk/how-cruise-ships-float/</a></li></ul>
+<p><em>Educational content. For operational use, check your ship&#x27;s stability booklet and loading manual.</em></p></main>
+<footer><div class="wrap">
+<a class="brand" href="../index.html"><b>VOYAGER</b> <span>ATLAS</span></a>
+<p>The sea, explained by the people who sail it.</p>
+<div class="links">
+<a href="https://www.youtube.com/@VOYAGER_ATLAS">YouTube</a>
+<a href="https://www.instagram.com/voyager_atlas_/">Instagram</a>
+<a href="../about.html">About</a>
+</div>
+<p style="font-size:12px;opacity:.75">Career and exam information is educational — always verify current rules with official DGMA / MMD notices.</p>
+</div></footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Scroll reveal
+  var targets = document.querySelectorAll("section, .article > h2, .article > h3");
+  if (!reduced && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+    }, {threshold: 0.12});
+    targets.forEach(function(el){ el.classList.add("rv"); io.observe(el); });
+    document.querySelectorAll(".pillar, .card").forEach(function(el, i){
+      el.classList.add("rv"); el.style.transitionDelay = (i % 4) * 90 + "ms"; io.observe(el);
+    });
+  }
+  // Gentle hero parallax
+  var layers = document.querySelectorAll("[data-parallax]");
+  if (!reduced && layers.length) {
+    var ticking = false;
+    window.addEventListener("scroll", function(){
+      if (!ticking) {
+        window.requestAnimationFrame(function(){
+          var y = window.scrollY;
+          layers.forEach(function(l){ l.style.translate = "0 " + (y * parseFloat(l.dataset.parallax)) + "px"; });
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, {passive: true});
+  }
+})();
+</script>
+</body>
+</html>
